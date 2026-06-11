@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+</head>
+<body>
+
+<h2>Admin Dashboard</h2>
+
+<table border="1">
+
+<tr>
+    <th>ID</th>
+    <th>Customer</th>
+    <th>Product</th>
+    <th>Weight</th>
+    <th>Distance</th>
+    <th>Fee</th>
+</tr>
+
+{% for order in orders %}
+<tr>
+    <td>{{ order[0] }}</td>
+    <td>{{ order[1] }}</td>
+    <td>{{ order[2] }}</td>
+    <td>{{ order[3] }}</td>
+    <td>{{ order[4] }}</td>
+    <td>{{ order[5] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>
