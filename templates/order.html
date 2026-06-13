@@ -5,25 +5,51 @@
 </head>
 <body>
 
-<h2>Place Your Order</h2>
+<h1>Place Order</h1>
 
 <form method="POST">
 
-    Customer Name:
+    <h3>Customer Details</h3>
+
+    Name:
     <input type="text" name="customer" required>
     <br><br>
 
-    Product Name:
-    <input type="text" name="product" required>
+    Phone:
+    <input type="text" name="phone" required>
     <br><br>
 
-    Weight (kg):
-    <input type="number" step="0.1" name="weight" required>
+    Address:
+    <textarea name="address" required></textarea>
     <br><br>
 
-    Distance (km):
-    <input type="number" step="0.1" name="distance" required>
-    <br><br>
+    <h3>Products</h3>
+
+    <table border="1">
+        <tr>
+            <th>Product Name</th>
+            <th>Quantity</th>
+        </tr>
+
+        <tr><td><input type="text" name="product1"></td><td><input type="number" name="qty1"></td></tr>
+        <tr><td><input type="text" name="product2"></td><td><input type="number" name="qty2"></td></tr>
+        <tr><td><input type="text" name="product3"></td><td><input type="number" name="qty3"></td></tr>
+        <tr><td><input type="text" name="product4"></td><td><input type="number" name="qty4"></td></tr>
+        <tr><td><input type="text" name="product5"></td><td><input type="number" name="qty5"></td></tr>
+        <tr><td><input type="text" name="product6"></td><td><input type="number" name="qty6"></td></tr>
+        <tr><td><input type="text" name="product7"></td><td><input type="number" name="qty7"></td></tr>
+        <tr><td><input type="text" name="product8"></td><td><input type="number" name="qty8"></td></tr>
+        <tr><td><input type="text" name="product9"></td><td><input type="number" name="qty9"></td></tr>
+        <tr><td><input type="text" name="product10"></td><td><input type="number" name="qty10"></td></tr>
+        <tr><td><input type="text" name="product11"></td><td><input type="number" name="qty11"></td></tr>
+        <tr><td><input type="text" name="product12"></td><td><input type="number" name="qty12"></td></tr>
+        <tr><td><input type="text" name="product13"></td><td><input type="number" name="qty13"></td></tr>
+        <tr><td><input type="text" name="product14"></td><td><input type="number" name="qty14"></td></tr>
+        <tr><td><input type="text" name="product15"></td><td><input type="number" name="qty15"></td></tr>
+
+    </table>
+
+    <br>
 
     <input type="submit" value="Place Order">
 

@@ -5,31 +5,61 @@
 </head>
 <body>
 
-<h2>Shop Dashboard</h2>
+<h1>Shop Dashboard</h1>
 
-<table border="1">
+{% for data in order_data %}
 
-<tr>
-    <th>ID</th>
-    <th>Customer</th>
-    <th>Product</th>
-    <th>Weight</th>
-    <th>Distance</th>
-    <th>Fee</th>
-</tr>
+<hr>
 
-{% for order in orders %}
-<tr>
-    <td>{{ order[0] }}</td>
-    <td>{{ order[1] }}</td>
-    <td>{{ order[2] }}</td>
-    <td>{{ order[3] }}</td>
-    <td>{{ order[4] }}</td>
-    <td>{{ order[5] }}</td>
-</tr>
+<h2>Order #{{ data['order']['id'] }}</h2>
+
+<p><b>Customer:</b> {{ data['order']['customer_name'] }}</p>
+
+<p><b>Phone:</b> {{ data['order']['phone'] }}</p>
+
+<p><b>Address:</b> {{ data['order']['address'] }}</p>
+
+<h3>Products</h3>
+
+<ul>
+{% for item in data['items'] %}
+    <li>{{ item['product_name'] }} × {{ item['quantity'] }}</li>
 {% endfor %}
+</ul>
 
-</table>
+<p><b>Total Quantity:</b> {{ data['total_qty'] }}</p>
+<p>
+<b>Distance:</b>
+{{ data['order']['distance'] }} km
+</p>
+
+<p>
+<b>Delivery Charge:</b>
+₹{{ data['order']['delivery_charge'] }}
+</p>
+
+<p><b>Status:</b> {{ data['order']['status'] }}</p>
+<p>
+<b>Status:</b>
+{{ data['order']['status'] }}
+</p>
+
+<a href="/update_status/{{ data['order']['id'] }}/Accepted">
+    Accept
+</a>
+
+<a href="/update_status/{{ data['order']['id'] }}/Preparing">
+    Preparing
+</a>
+
+<a href="/update_status/{{ data['order']['id'] }}/Ready">
+    Ready
+</a>
+
+<a href="/update_status/{{ data['order']['id'] }}/Delivered">
+    Delivered
+</a>
+{% endfor %}
 
 </body>
 </html>
